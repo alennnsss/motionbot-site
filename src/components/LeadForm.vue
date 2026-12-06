@@ -1,5 +1,8 @@
 <script setup lang="ts">
-import { LoaderCircle } from 'lucide-vue-next'
+import { watch } from 'vue'
+import { CheckboxIndicator, CheckboxRoot, RadioGroupItem, RadioGroupRoot } from 'reka-ui'
+import { toast } from 'vue-sonner'
+import { Check, LoaderCircle } from 'lucide-vue-next'
 import { useLeadForm } from '../composables/useLeadForm'
 import { LEAD_TOPICS, type LeadField } from '../lib/lead'
 import { BOT_URL, CONTACT_TG } from '../config'
@@ -11,6 +14,7 @@ async function onSubmit() {
   if (bad) document.getElementById(`lead-${bad}`)?.focus()
 }
 const err = (f: LeadField) => (errors[f] ? `lead-${f}-err` : undefined)
+watch(status, (s) => { if (s === 'sent') toast.success('Заявка отправлена', { description: 'Ответим в Telegram в течение дня.' }) })
 </script>
 
 <template>
@@ -40,12 +44,14 @@ const err = (f: LeadField) => (errors[f] ? `lead-${f}-err` : undefined)
           <p v-if="errors.contact" :id="err('contact')" class="error">{{ errors.contact }}</p>
         </div>
         <div class="field">
-          <label for="lead-topic">Что нужно</label>
-          <select id="lead-topic" v-model="form.topic" required
-            :aria-invalid="!!errors.topic" :aria-describedby="err('topic')" @blur="touch('topic')">
-            <option value="" disabled>Выбери вариант</option>
-            <option v-for="t in LEAD_TOPICS" :key="t" :value="t">{{ t }}</option>
-          </select>
+          <span id="lead-topic-label" class="label">Что нужно</span>
+          <!-- пять вариантов видны сразу: один тап вместо выпадающего списка -->
+          <RadioGroupRoot v-model="form.topic" class="chips" aria-labelledby="lead-topic-label"
+            :aria-invalid="!!errors.topic" :aria-describedby="err('topic')" @update:model-value="touch('topic')">
+            <RadioGroupItem v-for="(t, i) in LEAD_TOPICS" :id="i === 0 ? 'lead-topic' : undefined" :key="t" :value="t" class="chip">
+              <Check :size="15" :stroke-width="2.5" class="chip-check" aria-hidden="true" />{{ t }}
+            </RadioGroupItem>
+          </RadioGroupRoot>
           <p v-if="errors.topic" :id="err('topic')" class="error">{{ errors.topic }}</p>
         </div>
         <div class="field">
@@ -66,11 +72,13 @@ const err = (f: LeadField) => (errors[f] ? `lead-${f}-err` : undefined)
           <input id="lead-website" v-model="form.website" type="text" tabindex="-1" autocomplete="off" />
         </div>
         <div class="field">
-          <label class="check">
-            <input id="lead-consent" v-model="form.consent" type="checkbox" required
-              :aria-invalid="!!errors.consent" :aria-describedby="err('consent')" @change="touch('consent')" />
-            <span>Согласен на обработку данных по <a href="/privacy" target="_blank">политике конфиденциальности</a></span>
-          </label>
+          <div class="check">
+            <CheckboxRoot id="lead-consent" v-model="form.consent" class="box"
+              :aria-invalid="!!errors.consent" :aria-describedby="err('consent')" @update:model-value="touch('consent')">
+              <CheckboxIndicator class="tick"><Check :size="15" :stroke-width="3" aria-hidden="true" /></CheckboxIndicator>
+            </CheckboxRoot>
+            <label for="lead-consent">Согласен на обработку данных по <a href="/privacy" target="_blank">политике конфиденциальности</a></label>
+          </div>
           <p v-if="errors.consent" :id="err('consent')" class="error">{{ errors.consent }}</p>
         </div>
 
@@ -94,21 +102,43 @@ const err = (f: LeadField) => (errors[f] ? `lead-${f}-err` : undefined)
 .done { padding: 2rem; background: var(--band); border-radius: 20px; justify-items: start; }
 .done h3 { font-size: var(--step-1); }
 .field { display: grid; gap: 0.4rem; }
-label { font-weight: 500; font-size: 0.9375rem; }
+label, .label { font-weight: 500; font-size: 0.9375rem; }
 .opt { font-weight: 400; color: var(--muted); }
-input[type='text'], input[type='url'], select, textarea {
+input[type='text'], input[type='url'], textarea {
   width: 100%; min-height: 48px; padding: 0.75rem 1rem;
   background: var(--bg); border: 1px solid var(--line); border-radius: 12px;
   transition: border-color .15s, box-shadow .15s;
 }
 textarea { resize: vertical; }
-select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 22px) 50%, calc(100% - 16px) 50%; background-size: 6px 6px; background-repeat: no-repeat; }
-input:hover, select:hover, textarea:hover { border-color: #AEAEB2; }
-input:focus-visible, select:focus-visible, textarea:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px rgb(47 107 255 / 0.18); }
+input:hover, textarea:hover { border-color: #AEAEB2; }
+input:focus-visible, textarea:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px rgb(47 107 255 / 0.18); }
 [aria-invalid='true'] { border-color: var(--danger) !important; }
 ::placeholder { color: #8E8E93; }
-.check { display: flex; gap: 0.75rem; align-items: flex-start; font-weight: 400; color: var(--muted); cursor: pointer; }
-.check input { width: 20px; height: 20px; margin: 0.15rem 0 0; accent-color: var(--accent); flex: none; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.chip {
+  display: inline-flex; align-items: center; gap: 0.35rem; min-height: 40px; padding: 0 1rem;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--bg); cursor: pointer;
+  font-size: 0.9375rem; transition: border-color .15s, background-color .15s, color .15s;
+}
+.chip:hover { border-color: #AEAEB2; }
+.chip[data-state='checked'] { border-color: var(--accent); background: rgb(47 107 255 / 0.08); color: var(--accent-text); }
+.chip-check { display: none; }
+.chip[data-state='checked'] .chip-check { display: block; }
+.chips[aria-invalid='true'] .chip { border-color: var(--danger); }
+
+.check { display: flex; gap: 0.75rem; align-items: flex-start; }
+.check label { font-weight: 400; color: var(--muted); cursor: pointer; }
+.box {
+  display: grid; place-items: center; flex: none; width: 22px; height: 22px; margin-top: 0.05rem; padding: 0;
+  border: 1.5px solid #AEAEB2; border-radius: 7px; background: var(--bg); color: var(--on-accent); cursor: pointer;
+  transition: background-color .15s, border-color .15s;
+}
+.box:hover { border-color: var(--muted); }
+.box[data-state='checked'] { background: var(--accent); border-color: var(--accent); }
+.box[aria-invalid='true'] { border-color: var(--danger); }
+.tick { display: grid; animation: tick .25s var(--ease-out); }
+@keyframes tick { from { transform: scale(0.4); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .tick { animation: none; } }
 .error { color: var(--danger); font-size: var(--step--1); }
 .server { font-size: 0.9375rem; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }

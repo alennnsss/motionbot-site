@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { Star } from 'lucide-vue-next'
+import { PopoverArrow, PopoverContent, PopoverPortal, PopoverRoot, PopoverTrigger } from 'reka-ui'
+import { CircleHelp, Star } from 'lucide-vue-next'
 import { plans } from '../data/plans'
 import { BOT_URL } from '../config'
 </script>
@@ -27,7 +28,18 @@ import { BOT_URL } from '../config'
           </a>
         </li>
       </ul>
-      <p class="note"><Star class="star-sm" :size="14" fill="currentColor" :stroke-width="0" aria-hidden="true" /> — Telegram Stars, покупаются прямо в Telegram. В боте тарифы открываются командой /plans.</p>
+      <div class="note">
+        <PopoverRoot>
+          <PopoverTrigger class="what"><CircleHelp :size="16" aria-hidden="true" />Что такое Telegram Stars?</PopoverTrigger>
+          <PopoverPortal>
+            <PopoverContent class="pop" side="top" :side-offset="8" align="center">
+              <p><Star class="star-sm" :size="14" fill="currentColor" :stroke-width="0" aria-hidden="true" /> Stars — внутренняя валюта Telegram. Покупаются прямо в приложении через App Store или Google Play, карту на сторонних сайтах вводить не нужно.</p>
+              <p>В боте тарифы открываются командой <b>/plans</b>.</p>
+              <PopoverArrow class="pop-arrow" :width="14" :height="7" />
+            </PopoverContent>
+          </PopoverPortal>
+        </PopoverRoot>
+      </div>
     </div>
   </section>
 </template>
@@ -47,4 +59,21 @@ h3 { font-size: var(--step-0); color: var(--muted); font-weight: 500; }
 .note { margin-top: 1.5rem; color: var(--muted); font-size: var(--step--1); text-align: center; }
 @media (max-width: 479px) { .plan { padding: 1.25rem 1rem; } .price { font-size: 2rem; } }
 @media (min-width: 1000px) { .plans { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.what { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.4rem 0.6rem; border: 0; border-radius: 8px; background: none; color: var(--accent-text); font-size: var(--step--1); cursor: pointer; }
+.what:hover { text-decoration: underline; }
+</style>
+
+<style>
+/* поповер рендерится в body через портал, поэтому стили не scoped */
+.pop {
+  z-index: 40; max-width: min(320px, calc(100vw - 2rem)); padding: 0.9rem 1rem; display: grid; gap: 0.5rem;
+  background: var(--bg); color: var(--text); border-radius: 14px; font-size: var(--step--1); line-height: 1.45;
+  box-shadow: 0 12px 32px -8px rgb(0 0 0 / 0.22), 0 2px 6px rgb(0 0 0 / 0.08);
+  transform-origin: var(--reka-popover-content-transform-origin);
+  animation: pop-in .2s var(--ease-out);
+}
+.pop .star-sm { display: inline; vertical-align: -2px; color: #F5A400; }
+.pop-arrow { fill: var(--bg); }
+@keyframes pop-in { from { opacity: 0; transform: scale(0.96); } }
+@media (prefers-reduced-motion: reduce) { .pop { animation: none; } }
 </style>

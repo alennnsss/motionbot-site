@@ -9,6 +9,8 @@ import WorksGallery from './components/WorksGallery.vue'
 import LeadForm from './components/LeadForm.vue'
 import FaqSection from './components/FaqSection.vue'
 import AppFooter from './components/AppFooter.vue'
+import { Toaster } from 'vue-sonner'
+import 'vue-sonner/style.css'
 </script>
 
 <template>
@@ -25,6 +27,7 @@ import AppFooter from './components/AppFooter.vue'
     <FaqSection />
   </main>
   <AppFooter />
+  <Toaster position="bottom-center" :toast-options="{ style: { fontFamily: 'var(--font)', borderRadius: '14px' } }" />
 </template>
 
 <style>
