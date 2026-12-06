@@ -1,0 +1,26 @@
+{
+  "name": "motionbot-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite-ssg build",
+    "preview": "vite preview",
+    "test": "node src/lib/lead.test.ts"
+  },
+  "dependencies": {
+    "embla-carousel-vue": "^8.6.0",
+    "gsap": "^3.15.1",
+    "lucide-vue-next": "^1.0.0",
+    "reka-ui": "^2.12.0",
+    "vue": "^3.5.47"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.1",
+    "vite-ssg": "^29.0.0",
+    "vue-tsc": "^3.4.0"
+  }
+}

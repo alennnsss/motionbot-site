@@ -1,0 +1,29 @@
+:root {
+  /* дневной свет: сайт открывают с телефона из био в Instagram; ориентир — apple.com */
+  --bg: #FFFFFF;
+  --band: #F5F5F7;      /* чередующиеся полосы и «сцены» под медиа */
+  --line: #D2D2D7;
+  --text: #1D1D1F;
+  --muted: #6E6E73;     /* 5.0:1 на белом, 4.6:1 на --band */
+  --accent: #2F6BFF;    /* синий субтитров бота: только кнопки и ссылки */
+  --accent-text: #1F5AE6; /* ссылки текстом: 5.6:1 на белом */
+  --accent-hover: #255CE6;
+  --on-accent: #FFFFFF;
+  --danger: #D70015;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* системный шрифт: на Apple это SF Pro; все системные гарнитуры пишут казахские буквы, грузить нечего */
+  --font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  --step--1: 0.875rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.3125rem;
+  --step-2: clamp(1.5rem, 1.25rem + 1vw, 1.75rem);
+  --step-3: clamp(2rem, 1.5rem + 2.2vw, 3rem);
+  --step-4: clamp(2.5rem, 1.6rem + 4vw, 4.5rem);
+
+  --wrap: 1080px;
+  --gutter: clamp(1rem, 4vw, 2rem);
+  --section: clamp(4rem, 9vw, 7rem);
+  --header-h: 52px;
+}

@@ -1,0 +1,478 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T14:30:35+00:00",
+  "title": "Design System: MotionBot",
+  "extensions": {
+    "colorMeta": {
+      "accent": {
+        "role": "primary",
+        "displayName": "Subtitle Blue",
+        "tonalRamp": [
+          "#0A1F55",
+          "#12317F",
+          "#1A45B0",
+          "#1F5AE6",
+          "#2F6BFF",
+          "#6F98FF",
+          "#B3C9FF",
+          "#E6EEFF"
+        ]
+      },
+      "accent-text": {
+        "role": "primary",
+        "displayName": "Link Blue",
+        "tonalRamp": [
+          "#0A1F55",
+          "#12317F",
+          "#1A45B0",
+          "#1F5AE6",
+          "#2F6BFF",
+          "#6F98FF",
+          "#B3C9FF",
+          "#E6EEFF"
+        ]
+      },
+      "accent-hover": {
+        "role": "primary",
+        "displayName": "Pressed Subtitle Blue",
+        "tonalRamp": [
+          "#0A1F55",
+          "#12317F",
+          "#1A45B0",
+          "#1F5AE6",
+          "#2F6BFF",
+          "#6F98FF",
+          "#B3C9FF",
+          "#E6EEFF"
+        ]
+      },
+      "on-accent": {
+        "role": "neutral",
+        "displayName": "On-Accent White",
+        "tonalRamp": [
+          "#1D1D1F",
+          "#3A3A3C",
+          "#6E6E73",
+          "#8E8E93",
+          "#AEAEB2",
+          "#D2D2D7",
+          "#E8E8ED",
+          "#F5F5F7"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Ground White",
+        "tonalRamp": [
+          "#1D1D1F",
+          "#3A3A3C",
+          "#6E6E73",
+          "#8E8E93",
+          "#AEAEB2",
+          "#D2D2D7",
+          "#E8E8ED",
+          "#F5F5F7"
+        ]
+      },
+      "band": {
+        "role": "neutral",
+        "displayName": "Band Grey",
+        "tonalRamp": [
+          "#1D1D1F",
+          "#3A3A3C",
+          "#6E6E73",
+          "#8E8E93",
+          "#AEAEB2",
+          "#D2D2D7",
+          "#E8E8ED",
+          "#F5F5F7"
+        ]
+      },
+      "band-pressed": {
+        "role": "neutral",
+        "displayName": "Pressed Grey",
+        "tonalRamp": [
+          "#1D1D1F",
+          "#3A3A3C",
+          "#6E6E73",
+          "#8E8E93",
+          "#AEAEB2",
+          "#D2D2D7",
+          "#E8E8ED",
+          "#F5F5F7"
+        ]
+      },
+      "segment-track": {
+        "role": "neutral",
+        "displayName": "Segment Track",
+        "tonalRamp": [
+          "#1D1D1F",
+          "#3A3A3C",
+          "#6E6E73",
+          "#8E8E93",
+          "#AEAEB2",
+          "#D2D2D7",
+          "#E8E8ED",
+          "#F5F5F7"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "tonalRamp": [
+          "#1D1D1F",
+          "#3A3A3C",
+          "#6E6E73",
+          "#8E8E93",
+          "#AEAEB2",
+          "#D2D2D7",
+          "#E8E8ED",
+          "#F5F5F7"
+        ]
+      },
+      "line-hover": {
+        "role": "neutral",
+        "displayName": "Hairline Hover",
+        "tonalRamp": [
+          "#1D1D1F",
+          "#3A3A3C",
+          "#6E6E73",
+          "#8E8E93",
+          "#AEAEB2",
+          "#D2D2D7",
+          "#E8E8ED",
+          "#F5F5F7"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "tonalRamp": [
+          "#1D1D1F",
+          "#3A3A3C",
+          "#6E6E73",
+          "#8E8E93",
+          "#AEAEB2",
+          "#D2D2D7",
+          "#E8E8ED",
+          "#F5F5F7"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Secondary Grey",
+        "tonalRamp": [
+          "#1D1D1F",
+          "#3A3A3C",
+          "#6E6E73",
+          "#8E8E93",
+          "#AEAEB2",
+          "#D2D2D7",
+          "#E8E8ED",
+          "#F5F5F7"
+        ]
+      },
+      "placeholder": {
+        "role": "neutral",
+        "displayName": "Placeholder Grey",
+        "tonalRamp": [
+          "#1D1D1F",
+          "#3A3A3C",
+          "#6E6E73",
+          "#8E8E93",
+          "#AEAEB2",
+          "#D2D2D7",
+          "#E8E8ED",
+          "#F5F5F7"
+        ]
+      },
+      "danger": {
+        "role": "error",
+        "displayName": "Alert Red",
+        "tonalRamp": [
+          "#4A0007",
+          "#7A000C",
+          "#A80011",
+          "#D70015",
+          "#F0404F",
+          "#F7838C",
+          "#FBC2C6",
+          "#FDE8EA"
+        ]
+      },
+      "chat-wall": {
+        "role": "neutral",
+        "displayName": "Chat Wall",
+        "tonalRamp": [
+          "#1B2433",
+          "#2C3A50",
+          "#4A5B75",
+          "#73839C",
+          "#A2AFC2",
+          "#CDD5E0",
+          "#EEF1F5",
+          "#F8F9FB"
+        ]
+      },
+      "chat-out": {
+        "role": "primary",
+        "displayName": "Outgoing Bubble",
+        "tonalRamp": [
+          "#0A1F55",
+          "#12317F",
+          "#1A45B0",
+          "#1F5AE6",
+          "#2F6BFF",
+          "#6F98FF",
+          "#B3C9FF",
+          "#E6EEFF"
+        ]
+      },
+      "stars-gold": {
+        "role": "tertiary",
+        "displayName": "Stars Gold",
+        "tonalRamp": [
+          "#4A3100",
+          "#7A5100",
+          "#B07600",
+          "#F5A400",
+          "#FFBE3D",
+          "#FFD47F",
+          "#FFE7B8",
+          "#FFF5E0"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headline only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section heads, centered."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Step and point headings."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Muted subline under hero and section heads; FAQ questions at 500."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text and muted descriptions."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Fine print, captions, small buttons, errors."
+      },
+      "price": {
+        "displayName": "Price",
+        "purpose": "Plan prices with tabular figures."
+      }
+    },
+    "shadows": [
+      {
+        "name": "device-drop",
+        "value": "0 30px 60px -20px rgb(0 0 0 / 0.35)",
+        "purpose": "Hero phone only."
+      },
+      {
+        "name": "segment-thumb",
+        "value": "0 1px 3px rgb(0 0 0 / 0.12), 0 1px 1px rgb(0 0 0 / 0.04)",
+        "purpose": "White thumb of the segmented tabs."
+      },
+      {
+        "name": "floating-control",
+        "value": "0 4px 12px rgb(0 0 0 / 0.2)",
+        "purpose": "Play button over work video."
+      },
+      {
+        "name": "field-focus",
+        "value": "0 0 0 4px rgb(47 107 255 / 0.18)",
+        "purpose": "Focused input ring."
+      },
+      {
+        "name": "header-glass",
+        "value": "background: rgb(255 255 255 / 0.8); backdrop-filter: saturate(180%) blur(20px)",
+        "purpose": "Sticky header only."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Default curve: tab thumb, accordion, FAQ icon, work hover zoom."
+      },
+      {
+        "name": "state-fast",
+        "value": "150ms",
+        "purpose": "Button and field colour/border transitions."
+      },
+      {
+        "name": "thumb-slide",
+        "value": "300ms ease-out",
+        "purpose": "Segmented thumb width and position."
+      },
+      {
+        "name": "accordion",
+        "value": "open 350ms ease-out / close 250ms ease-in",
+        "purpose": "FAQ answer height."
+      },
+      {
+        "name": "press",
+        "value": "scale(0.98)",
+        "purpose": "Button active state."
+      },
+      {
+        "name": "hero-chat-timeline",
+        "value": "GSAP timeline, delay 0.3s; pops opacity 0 + y 12px over 0.5s expo.out; typing dots 0.35s to 1.0s; reply at 1.0s; video clip-path unmask 0.7s at 1.2s",
+        "purpose": "The page's only entrance animation; plays once, skipped under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "xs-max",
+        "value": "479px"
+      },
+      {
+        "name": "stage-margin-max",
+        "value": "599px"
+      },
+      {
+        "name": "gallery-2up",
+        "value": "640px"
+      },
+      {
+        "name": "features-2up",
+        "value": "700px"
+      },
+      {
+        "name": "three-up",
+        "value": "768px"
+      },
+      {
+        "name": "desktop-nav",
+        "value": "900px"
+      },
+      {
+        "name": "wide",
+        "value": "1000px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Every 'open the bot' action.",
+      "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\">Попробовать бесплатно</a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:0 1.4rem;border-radius:999px;border:0;font:500 var(--step-0)/1 var(--font);text-decoration:none;cursor:pointer;transition:background-color .15s,color .15s}.ds-btn:active{transform:scale(.98)}.ds-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.ds-btn-primary{background:var(--accent);color:var(--on-accent)}.ds-btn-primary:hover{background:var(--accent-hover)}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action; grey on white, white on a band.",
+      "html": "<a class=\"ds-btn-ghost\" href=\"#\">Выбрать</a>",
+      "css": ".ds-btn-ghost{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 1.4rem;border-radius:999px;border:0;background:var(--band);color:var(--text);font:500 var(--step-0)/1 var(--font);text-decoration:none;cursor:pointer;transition:background-color .15s}.ds-btn-ghost:hover{background:#E8E8ED}.ds-btn-ghost:active{transform:scale(.98)}.ds-btn-ghost:focus-visible{outline:2px solid var(--accent);outline-offset:3px}"
+    },
+    {
+      "name": "Segmented Tabs",
+      "kind": "custom",
+      "refersTo": "segmented-track",
+      "description": "System-settings style switch with a sliding white thumb.",
+      "html": "<div class=\"ds-seg\" role=\"tablist\"><span class=\"ds-seg-thumb\"></span><button class=\"ds-seg-tab is-active\">Субтитры</button><button class=\"ds-seg-tab\">Монтаж</button><button class=\"ds-seg-tab\">Правки</button></div>",
+      "css": ".ds-seg{position:relative;display:inline-flex;padding:3px;border-radius:999px;background:#E3E3E8}.ds-seg-thumb{position:absolute;left:3px;top:3px;bottom:3px;width:110px;border-radius:999px;background:var(--bg);box-shadow:0 1px 3px rgb(0 0 0 / .12),0 1px 1px rgb(0 0 0 / .04);transition:width .3s var(--ease-out),transform .3s var(--ease-out)}.ds-seg-tab{position:relative;z-index:1;min-height:40px;min-width:110px;padding:0 1.1rem;border:0;border-radius:999px;background:none;color:var(--muted);font:500 .9375rem var(--font);cursor:pointer;transition:color .2s}.ds-seg-tab:hover,.ds-seg-tab.is-active{color:var(--text)}.ds-seg-tab:focus-visible{outline:2px solid var(--accent);outline-offset:3px}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Lead-form field with label above.",
+      "html": "<label class=\"ds-field\"><span>Имя</span><input class=\"ds-input\" type=\"text\" placeholder=\"Как к вам обращаться\"></label>",
+      "css": ".ds-field{display:grid;gap:.4rem;font:500 .9375rem var(--font);color:var(--text)}.ds-input{width:100%;min-height:48px;padding:.75rem 1rem;background:var(--bg);border:1px solid var(--line);border-radius:12px;font:400 var(--step-0) var(--font);color:var(--text);caret-color:var(--accent);transition:border-color .15s,box-shadow .15s}.ds-input::placeholder{color:#8E8E93}.ds-input:hover{border-color:#AEAEB2}.ds-input:focus-visible{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgb(47 107 255 / .18)}"
+    },
+    {
+      "name": "Header",
+      "kind": "nav",
+      "refersTo": null,
+      "description": "Sticky translucent 52px bar.",
+      "html": "<header class=\"ds-header\"><a class=\"ds-logo\" href=\"#\">MotionBot</a><nav class=\"ds-nav\"><a href=\"#\">Как работает</a><a href=\"#\">Цены</a><a href=\"#\">Вопросы</a></nav><a class=\"ds-header-cta\" href=\"#\">Открыть бота</a></header>",
+      "css": ".ds-header{display:flex;align-items:center;gap:1rem;height:52px;padding:0 1.5rem;background:rgb(255 255 255 / .8);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgb(0 0 0 / .08);font-family:var(--font)}.ds-logo{margin-right:auto;font-weight:600;font-size:1.125rem;letter-spacing:-.02em;color:var(--text);text-decoration:none}.ds-nav{display:flex;gap:1.75rem;margin-right:1rem}.ds-nav a{font-size:.8125rem;color:var(--text);opacity:.8;text-decoration:none;transition:opacity .15s}.ds-nav a:hover{opacity:1}.ds-nav a:focus-visible,.ds-header-cta:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.ds-header-cta{display:inline-flex;align-items:center;min-height:34px;padding:0 .95rem;border-radius:999px;background:var(--accent);color:var(--on-accent);font-weight:500;font-size:var(--step--1);text-decoration:none}.ds-header-cta:hover{background:var(--accent-hover)}"
+    },
+    {
+      "name": "Plan Card",
+      "kind": "card",
+      "refersTo": "plan-card",
+      "description": "White borderless plan on a grey band.",
+      "html": "<div class=\"ds-plan-wrap\"><div class=\"ds-plan\"><h3>10 видео</h3><p class=\"ds-price\">250 <span class=\"ds-star\">★</span></p><p class=\"ds-best\">Выгоднее всего</p><ul><li>До 5 минут</li><li>Все стили субтитров</li></ul><a class=\"ds-plan-btn\" href=\"#\">Купить в боте</a></div></div>",
+      "css": ".ds-plan-wrap{background:var(--band);padding:1.5rem;font-family:var(--font)}.ds-plan{display:flex;flex-direction:column;align-items:flex-start;max-width:16rem;padding:1.75rem 1.5rem;background:var(--bg);border-radius:20px;color:var(--text)}.ds-plan h3{margin:0;font-size:var(--step-0);font-weight:500;color:var(--muted)}.ds-price{margin:.6rem 0 0;font-size:2.5rem;font-weight:600;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}.ds-star{color:#F5A400;font-size:1.5rem}.ds-best{margin:.5rem 0 0;font-size:var(--step--1);font-weight:500;color:var(--accent-text)}.ds-plan ul{list-style:none;margin:1.25rem 0 1.5rem;padding:0;display:grid;gap:.35rem}.ds-plan-btn{display:inline-flex;align-items:center;min-height:34px;padding:0 .95rem;border-radius:999px;background:var(--accent);color:var(--on-accent);font-weight:500;font-size:var(--step--1);text-decoration:none}.ds-plan-btn:hover{background:var(--accent-hover)}.ds-plan-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}"
+    },
+    {
+      "name": "Hero Chat Stage",
+      "kind": "custom",
+      "refersTo": "hero-stage",
+      "description": "Band stage with a phone growing out of its bottom edge, showing the bot's Telegram chat.",
+      "html": "<div class=\"ds-stage\"><div class=\"ds-phone\"><div class=\"ds-screen\"><div class=\"ds-chat-head\"><span class=\"ds-avatar\">M</span><span><b>MotionBot</b><small>бот</small></span></div><div class=\"ds-chat\"><div class=\"ds-msg ds-out\">IMG_2481.MOV · 0:48</div><div class=\"ds-msg ds-in\">Убрал паузы, добавил субтитры и музыку.</div></div></div></div></div>",
+      "css": ".ds-stage{display:flex;justify-content:center;padding-top:2rem;background:var(--band);border-radius:28px 28px 0 0;overflow:hidden;font-family:var(--font)}.ds-phone{width:260px;aspect-ratio:9/12;padding:9px 9px 0;border-radius:46px 46px 0 0;background:#1D1D1F;box-shadow:0 30px 60px -20px rgb(0 0 0 / .35)}.ds-screen{height:100%;border-radius:38px 38px 0 0;background:#fff;overflow:hidden;display:flex;flex-direction:column;color:var(--text)}.ds-chat-head{display:flex;gap:.6rem;align-items:center;padding:1.4rem 1rem .7rem;border-bottom:1px solid rgb(0 0 0 / .08);font-size:.875rem}.ds-chat-head b{display:block;font-weight:600;line-height:1.2}.ds-chat-head small{color:var(--muted);font-size:.75rem}.ds-avatar{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-weight:600}.ds-chat{flex:1;display:flex;flex-direction:column;gap:.45rem;padding:.75rem;background:#EEF1F5}.ds-msg{max-width:82%;padding:.5rem .75rem;border-radius:16px;font-size:.8125rem;line-height:1.4}.ds-out{align-self:flex-end;background:#DCEBFF;border-bottom-right-radius:4px}.ds-in{align-self:flex-start;background:#fff;border-bottom-left-radius:4px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Daylight Product Page",
+    "overview": "A familiar product page in the manner of apple.com: white ground, quiet grey bands, system type, and the product shown working in the first viewport. Every surface is calm so that one thing reads at a glance: a phone with a Telegram chat in which a raw video goes in and a finished Reel comes out. The page explains by showing, not by decorating.\n\nDensity is low and the rhythm is generous: centered section heads, full-bleed bands that alternate white and #F5F5F7, large-radius media, pill buttons. Depth comes from tone, not from lines or shadows. Motion is spent once, on the hero chat; everything else is still or answers direct input.\n\nThe world rejects the dark AI-landing arrangement it replaced: no navy night ground, no giant heavy display, no reveal-on-scroll, no magnetic buttons, no scroll hijack, no comparison tables, no hairline 1px-gap grids.",
+    "keyCharacteristics": [
+      "White and #F5F5F7 full-bleed bands carry all section separation.",
+      "One accent, the bot's subtitle blue, on buttons and links only.",
+      "System sans at weight 600 for headings; no web fonts.",
+      "Pills for actions, large radii for media and cards, no card borders.",
+      "A single entrance animation: the hero chat timeline."
+    ],
+    "rules": [
+      {
+        "name": "The One Blue Rule",
+        "body": "Subtitle Blue appears on things you press or follow: buttons, links, focus, the bot's avatar. It never fills a band, a card, or a heading.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two-Ground Rule",
+        "body": "Sections alternate between Ground White and Band Grey at full bleed. A card on a band is white; a ghost button inside a white card is grey. Contrast between neighbours is always tonal.",
+        "section": "colors"
+      },
+      {
+        "name": "The 600 Ceiling Rule",
+        "body": "No heading is heavier than 600. Size and tracking build the hierarchy, never weight.",
+        "section": "typography"
+      },
+      {
+        "name": "The No-Label Rule",
+        "body": "Sections open on a plain headline and a muted lead. There are no uppercase eyebrows or kickers above headings.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tone-Not-Line Rule",
+        "body": "Cards and panels separate from their ground by colour, never by a border. Hairlines are reserved for fields, FAQ rows, and the header edge.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do alternate Ground White and Band Grey sections at full bleed, and put white cards on grey.",
+      "Do keep Subtitle Blue on buttons, links and focus only; use Link Blue (`accent-text`) for blue text on white.",
+      "Do use pill buttons (999px, 48px) for actions and a plain text link with \"›\" for the secondary path.",
+      "Do keep headings at weight 600 with negative tracking, and open every section with a headline plus a muted lead.",
+      "Do spend entrance motion on the hero chat only; other motion answers input (tabs, accordion, hover, modal) and respects reduced motion.",
+      "Do show real product output (chat, works, previews) instead of illustrations."
+    ],
+    "donts": [
+      "Don't add borders or shadows to cards; separate by tone.",
+      "Don't use a second accent colour, gradients, or a dark ground.",
+      "Don't load web fonts or set headings heavier than 600.",
+      "Don't add scroll reveals, parallax, magnetic buttons, or scroll hijacking.",
+      "Don't put icons in tinted tiles or place uppercase eyebrows above headings.",
+      "Don't use comparison tables or hairline-gap grids."
+    ]
+  }
+}

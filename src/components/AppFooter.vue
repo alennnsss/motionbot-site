@@ -1,0 +1,33 @@
+<script setup lang="ts">
+import { BOT_URL, INSTAGRAM } from '../config'
+const year = new Date().getFullYear()
+</script>
+
+<template>
+  <section class="cta">
+    <div class="wrap">
+      <h2>Первое видео — бесплатно</h2>
+      <p>Отправь ролик боту и посмотри результат через пару минут.</p>
+      <a :href="BOT_URL" class="btn btn-primary" target="_blank" rel="noopener">Открыть бота</a>
+    </div>
+  </section>
+  <footer class="footer">
+    <div class="wrap row">
+      <span class="logo">MotionBot</span>
+      <a :href="BOT_URL" target="_blank" rel="noopener">Бот в Telegram</a>
+      <a :href="INSTAGRAM" target="_blank" rel="noopener">Instagram @raw_motionframe</a>
+      <a href="/privacy">Политика конфиденциальности</a>
+      <span>© {{ year }}</span>
+    </div>
+  </footer>
+</template>
+
+<style scoped>
+.cta { padding-block: var(--section); text-align: center; }
+.cta p { margin: 0.9rem auto 1.75rem; color: var(--muted); font-size: var(--step-1); }
+.footer { background: var(--band); padding-block: 1.5rem 2rem; font-size: 0.8125rem; color: var(--muted); }
+.row { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; align-items: center; }
+.row a { color: var(--muted); text-decoration: none; padding-block: 0.4rem; }
+.row a:hover { color: var(--text); text-decoration: underline; }
+.logo { font-weight: 600; color: var(--text); margin-right: auto; }
+</style>
