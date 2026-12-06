@@ -102,7 +102,7 @@ watch(status, (s) => { if (s === 'sent') toast.success('Заявка отпра�
 .done { padding: 2rem; background: var(--band); border-radius: 20px; justify-items: start; }
 .done h3 { font-size: var(--step-1); }
 .field { display: grid; gap: 0.4rem; }
-label, .label { font-weight: 500; font-size: 0.9375rem; }
+label, .label { font-weight: 500; font-size: 1.0625rem; }
 .opt { font-weight: 400; color: var(--muted); }
 input[type='text'], input[type='url'], textarea {
   width: 100%; min-height: 48px; padding: 0.75rem 1rem;
@@ -118,7 +118,7 @@ input:focus-visible, textarea:focus-visible { outline: none; border-color: var(-
 .chip {
   display: inline-flex; align-items: center; gap: 0.35rem; min-height: 40px; padding: 0 1rem;
   border: 1px solid var(--line); border-radius: 999px; background: var(--bg); cursor: pointer;
-  font-size: 0.9375rem; transition: border-color .15s, background-color .15s, color .15s;
+  font-size: 1.0625rem; transition: border-color .15s, background-color .15s, color .15s;
 }
 .chip:hover { border-color: #AEAEB2; }
 .chip[data-state='checked'] { border-color: var(--accent); background: rgb(47 107 255 / 0.08); color: var(--accent-text); }
@@ -140,7 +140,7 @@ input:focus-visible, textarea:focus-visible { outline: none; border-color: var(-
 @keyframes tick { from { transform: scale(0.4); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .tick { animation: none; } }
 .error { color: var(--danger); font-size: var(--step--1); }
-.server { font-size: 0.9375rem; }
+.server { font-size: 1.0625rem; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .submit { justify-self: start; min-width: 14rem; }
 .submit:disabled { opacity: 0.7; cursor: progress; }

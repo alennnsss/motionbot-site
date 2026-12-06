@@ -15,12 +15,12 @@
   /* системный шрифт: на Apple это SF Pro; все системные гарнитуры пишут казахские буквы, грузить нечего */
   --font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 
-  --step--1: 0.875rem;
-  --step-0: 1.0625rem;
-  --step-1: 1.3125rem;
-  --step-2: clamp(1.5rem, 1.25rem + 1vw, 1.75rem);
-  --step-3: clamp(2rem, 1.5rem + 2.2vw, 3rem);
-  --step-4: clamp(2.5rem, 1.6rem + 4vw, 4.5rem);
+  --step--1: 1rem;
+  --step-0: 1.1875rem;
+  --step-1: 1.5rem;
+  --step-2: clamp(1.75rem, 1.45rem + 1.2vw, 2.125rem);
+  --step-3: clamp(2.25rem, 1.6rem + 2.8vw, 3.5rem);
+  --step-4: clamp(2.75rem, 1.7rem + 4.6vw, 5.25rem);
 
   --wrap: 1080px;
   --gutter: clamp(1rem, 4vw, 2rem);

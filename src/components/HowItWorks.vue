@@ -23,7 +23,7 @@ const steps = [
 
 <style scoped>
 .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 2rem; text-align: center; }
-.num { display: inline-grid; place-items: center; width: 32px; height: 32px; margin-bottom: 0.9rem; border-radius: 50%; background: var(--text); color: var(--bg); font-size: 0.875rem; font-weight: 600; }
+.num { display: inline-grid; place-items: center; width: 32px; height: 32px; margin-bottom: 0.9rem; border-radius: 50%; background: var(--text); color: var(--bg); font-size: 1rem; font-weight: 600; }
 h3 { font-size: var(--step-1); margin-bottom: 0.35rem; }
 p { color: var(--muted); max-width: 18rem; margin-inline: auto; }
 @media (min-width: 768px) { .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

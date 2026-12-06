@@ -1,1 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0E1117"/><path d="M14 46V18h8l10 15 10-15h8v28h-8V31l-10 14-10-14v15z" fill="#2F6BFF"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+<defs><linearGradient id="bg" x1="0.1" y1="0" x2="0.9" y2="1"><stop offset="0" stop-color="#1F6BFF"/><stop offset="1" stop-color="#8A2BE2"/></linearGradient>
+<clipPath id="L"><polygon points="0,0 262,0 250,512 0,512"/></clipPath><clipPath id="R"><polygon points="262,0 512,0 512,512 250,512"/></clipPath>
+<path id="M" d="M134 350 V150 H186 L256 206 L326 150 H378 V350 H326 V214 L256 270 L186 214 V350 Z"/></defs>
+<rect width="64" height="64" rx="14" fill="url(#bg)"/>
+<g transform="translate(-19.20,-18.00) scale(0.2000)">
+<g clip-path="url(#L)" transform="translate(-4,-4)"><use href="#M" fill="#fff"/></g>
+<g clip-path="url(#R)" transform="translate(7,8)"><use href="#M" fill="#fff"/></g>
+<path d="M240 292 L240 342 L284 317 Z" fill="#9BF0FF" stroke="#9BF0FF" stroke-width="6" stroke-linejoin="round"/>
+</g></svg>

@@ -82,12 +82,12 @@ onBeforeUnmount(() => mm?.revert())
   box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.35);
 }
 .screen { height: 100%; border-radius: 38px 38px 0 0; background: #FFFFFF; overflow: hidden; display: flex; flex-direction: column; color: var(--text); }
-.chat-head { display: flex; gap: 0.6rem; align-items: center; padding: 1.4rem 1rem 0.7rem; border-bottom: 1px solid rgb(0 0 0 / 0.08); font-size: 0.875rem; }
+.chat-head { display: flex; gap: 0.6rem; align-items: center; padding: 1.4rem 1rem 0.7rem; border-bottom: 1px solid rgb(0 0 0 / 0.08); font-size: 0.9375rem; }
 .chat-head b, .file b { display: block; line-height: 1.2; font-weight: 600; }
-.chat-head small, .file small { color: var(--muted); font-size: 0.75rem; }
+.chat-head small, .file small { color: var(--muted); font-size: 0.8125rem; }
 .avatar { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-weight: 600; }
 .chat { flex: 1; display: flex; flex-direction: column; gap: 0.45rem; padding: 0.75rem; min-height: 0; overflow: hidden; background: #EEF1F5; }
-.msg { max-width: 82%; padding: 0.5rem 0.75rem; border-radius: 16px; font-size: 0.8125rem; line-height: 1.4; }
+.msg { max-width: 82%; padding: 0.5rem 0.75rem; border-radius: 16px; font-size: 0.9375rem; line-height: 1.4; }
 .out { align-self: flex-end; background: #DCEBFF; border-bottom-right-radius: 4px; }
 .in { align-self: flex-start; background: #FFFFFF; border-bottom-left-radius: 4px; }
 .file { display: flex; gap: 0.6rem; align-items: center; }

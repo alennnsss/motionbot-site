@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { TabsContent, TabsIndicator, TabsList, TabsRoot, TabsTrigger } from 'reka-ui'
 import { featureGroups } from '../data/features'
+import SubtitleStyles from './SubtitleStyles.vue'
 </script>
 
 <template>
@@ -35,8 +36,8 @@ import { featureGroups } from '../data/features'
             <figcaption>10 анимаций субтитров</figcaption>
           </figure>
           <figure>
-            <img src="/previews/styles.webp" width="720" height="780" loading="lazy" alt="15 готовых стилей субтитров" />
-            <figcaption>Стили — одной кнопкой</figcaption>
+            <SubtitleStyles />
+            <figcaption>15 стилей — нажмите, чтобы примерить</figcaption>
           </figure>
         </div>
       </div>
@@ -58,7 +59,7 @@ import { featureGroups } from '../data/features'
 .trigger {
   position: relative; z-index: 1; white-space: nowrap;
   min-height: 40px; padding: 0 1.1rem; border: 0; border-radius: 999px; background: none; cursor: pointer;
-  color: var(--muted); font-weight: 500; font-size: 0.9375rem; transition: color .2s;
+  color: var(--muted); font-weight: 500; font-size: 1.0625rem; transition: color .2s;
 }
 .trigger:hover, .trigger[data-state='active'] { color: var(--text); }
 
@@ -70,7 +71,7 @@ h3 { font-size: var(--step-0); margin-bottom: 0.15rem; }
 
 .showcase { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; align-items: start; padding: 0.75rem; background: var(--bg); border-radius: 28px; }
 figure { margin: 0; }
-.showcase video, .showcase img { width: 100%; height: auto; border-radius: 18px; background: #000; }
+.showcase video { width: 100%; height: auto; border-radius: 18px; background: #000; }
 figcaption { margin: 0.6rem 0.25rem 0.25rem; font-size: var(--step--1); color: var(--muted); }
 
 @media (max-width: 479px) { .trigger { padding: 0 0.75rem; font-size: var(--step--1); } }

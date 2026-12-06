@@ -40,9 +40,9 @@ const open = ref(false)
   border-bottom: 1px solid rgb(0 0 0 / 0.08);
 }
 .bar { height: var(--header-h); display: flex; align-items: center; gap: 1rem; }
-.logo { font-weight: 600; font-size: 1.125rem; letter-spacing: -0.02em; color: var(--text); text-decoration: none; margin-right: auto; }
+.logo { font-weight: 600; font-size: 1.25rem; letter-spacing: -0.02em; color: var(--text); text-decoration: none; margin-right: auto; }
 .nav { display: none; gap: 1.75rem; margin-right: 1rem; }
-.nav a { text-decoration: none; color: var(--text); opacity: 0.8; font-size: 0.8125rem; transition: opacity .15s; }
+.nav a { text-decoration: none; color: var(--text); opacity: 0.8; font-size: 0.9375rem; transition: opacity .15s; }
 .nav a:hover { opacity: 1; }
 .burger { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -10px; background: none; border: 0; cursor: pointer; }
 .mobile-nav { display: flex; flex-direction: column; padding: 0.25rem var(--gutter) 1rem; }

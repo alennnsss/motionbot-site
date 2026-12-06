@@ -48,7 +48,7 @@ import { BOT_URL } from '../config'
 .plans { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
 .plan { display: flex; flex-direction: column; align-items: flex-start; padding: 1.75rem 1.5rem; background: var(--bg); border-radius: 20px; }
 h3 { font-size: var(--step-0); color: var(--muted); font-weight: 500; }
-.price { font-size: 2.5rem; font-weight: 600; letter-spacing: -0.03em; line-height: 1; margin-top: 0.6rem; font-variant-numeric: tabular-nums; }
+.price { font-size: 2.875rem; font-weight: 600; letter-spacing: -0.03em; line-height: 1; margin-top: 0.6rem; font-variant-numeric: tabular-nums; }
 .price { display: flex; align-items: center; gap: 0.3rem; }
 .star, .star-sm { color: #F5A400; }
 .star-sm { display: inline; vertical-align: -2px; }
@@ -57,7 +57,7 @@ h3 { font-size: var(--step-0); color: var(--muted); font-weight: 500; }
 .best { min-height: 1.3em; margin-top: 0.5rem; font-size: var(--step--1); color: var(--accent-text); font-weight: 500; }
 .feat { list-style: none; margin: 1.25rem 0 1.5rem; padding: 0; display: grid; gap: 0.35rem; flex: 1; }
 .note { margin-top: 1.5rem; color: var(--muted); font-size: var(--step--1); text-align: center; }
-@media (max-width: 479px) { .plan { padding: 1.25rem 1rem; } .price { font-size: 2rem; } }
+@media (max-width: 479px) { .plan { padding: 1.25rem 1rem; } .price { font-size: 2.25rem; } }
 @media (min-width: 1000px) { .plans { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .what { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.4rem 0.6rem; border: 0; border-radius: 8px; background: none; color: var(--accent-text); font-size: var(--step--1); cursor: pointer; }
 .what:hover { text-decoration: underline; }
