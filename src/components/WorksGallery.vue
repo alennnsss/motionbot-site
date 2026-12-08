@@ -5,6 +5,9 @@ import { ArrowLeft, ArrowRight } from 'lucide-vue-next'
 import WorkCard from './WorkCard.vue'
 import VideoModal from './VideoModal.vue'
 import { works, type Work } from '../data/works'
+import { useI18n } from '../i18n'
+
+const { t } = useI18n()
 
 const active = ref<Work | null>(null)
 const [viewport, embla] = emblaCarouselVue({ align: 'start', containScroll: 'trimSnaps' })
@@ -24,12 +27,12 @@ onMounted(() => {
     <div class="wrap">
       <div class="head">
         <div class="section-head">
-          <h2>Нужно сложнее? Смонтируем вручную</h2>
-          <p>Реклама, моушн-дизайн и монтаж под ключ. Вот что мы делали. <a href="#lead" class="link-more">Оставить заявку ›</a></p>
+          <h2>{{ t.works.title }}</h2>
+          <p>{{ t.works.lead }} <a href="#lead" class="link-more">{{ t.works.order }}</a></p>
         </div>
         <div class="nav">
-          <button type="button" class="arrow" :disabled="!canPrev" aria-label="Предыдущие работы" @click="embla?.scrollPrev()"><ArrowLeft :size="20" aria-hidden="true" /></button>
-          <button type="button" class="arrow" :disabled="!canNext" aria-label="Следующие работы" @click="embla?.scrollNext()"><ArrowRight :size="20" aria-hidden="true" /></button>
+          <button type="button" class="arrow" :disabled="!canPrev" :aria-label="t.works.prev" @click="embla?.scrollPrev()"><ArrowLeft :size="20" aria-hidden="true" /></button>
+          <button type="button" class="arrow" :disabled="!canNext" :aria-label="t.works.next" @click="embla?.scrollNext()"><ArrowRight :size="20" aria-hidden="true" /></button>
         </div>
       </div>
       <div ref="viewport" class="viewport">
@@ -51,7 +54,7 @@ onMounted(() => {
   border: 0; background: var(--band); color: var(--text); cursor: pointer;
   transition: background-color .2s, opacity .2s;
 }
-.arrow:hover:not(:disabled) { background: #E8E8ED; }
+.arrow:hover:not(:disabled) { background: var(--pressed); }
 .arrow:disabled { opacity: 0.35; cursor: default; }
 .viewport { overflow: hidden; cursor: grab; }
 .viewport:active { cursor: grabbing; }

@@ -1,8 +1,15 @@
 :root {
+  color-scheme: light;
   /* дневной свет: сайт открывают с телефона из био в Instagram; ориентир — apple.com */
   --bg: #FFFFFF;
   --band: #F5F5F7;      /* чередующиеся полосы и «сцены» под медиа */
+  --raised: #FFFFFF;    /* карточки, поповер, модалка */
+  --pressed: #E8E8ED;   /* наведение на серые кнопки */
+  --track: #E3E3E8;     /* переключатель вкладок */
+  --thumb: #FFFFFF;
   --line: #D2D2D7;
+  --line-hover: #AEAEB2;
+  --hairline: rgb(0 0 0 / 0.08);
   --text: #1D1D1F;
   --muted: #6E6E73;     /* 5.0:1 на белом, 4.6:1 на --band */
   --accent: #2F6BFF;    /* синий субтитров бота: только кнопки и ссылки */
@@ -10,6 +17,11 @@
   --accent-hover: #255CE6;
   --on-accent: #FFFFFF;
   --danger: #D70015;
+  /* телефон в первом экране */
+  --phone: #1D1D1F;
+  --screen: #FFFFFF;
+  --chat-wall: #EEF1F5;
+  --chat-out: #DCEBFF;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
   /* системный шрифт: на Apple это SF Pro; все системные гарнитуры пишут казахские буквы, грузить нечего */
@@ -26,4 +38,26 @@
   --gutter: clamp(1rem, 4vw, 2rem);
   --section: clamp(4rem, 9vw, 7rem);
   --header-h: 52px;
+}
+
+/* тёмная тема: класс ставит useDark из VueUse, до загрузки JS — скрипт в index.html */
+:root.dark {
+  color-scheme: dark;
+  --bg: #000000;
+  --band: #161617;
+  --raised: #242426;
+  --pressed: #323236;
+  --track: #2C2C2E;
+  --thumb: #58585C;
+  --line: #48484A;
+  --line-hover: #6E6E73;
+  --hairline: rgb(255 255 255 / 0.12);
+  --text: #F5F5F7;
+  --muted: #A1A1A6;
+  --accent-text: #7DA5FF;
+  --danger: #FF6961;
+  --phone: #3A3A3C;
+  --screen: #242426;
+  --chat-wall: #0E1014;
+  --chat-out: #24406E;
 }

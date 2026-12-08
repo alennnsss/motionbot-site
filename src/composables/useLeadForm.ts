@@ -1,9 +1,11 @@
 import { reactive, ref } from 'vue'
 import { validateField, validateLead, type LeadErrors, type LeadField, type LeadInput } from '../lib/lead'
+import { useI18n } from '../i18n'
 
 const COOLDOWN_MS = 30_000
 
 export function useLeadForm() {
+  const { t } = useI18n()
   const form = reactive<LeadInput>({ name: '', contact: '', topic: '', link: '', comment: '', consent: false, website: '' })
   const errors = reactive<LeadErrors>({})
   const status = ref<'idle' | 'sending' | 'sent' | 'error'>('idle')
@@ -25,7 +27,7 @@ export function useLeadForm() {
     const wait = Math.ceil((lastSent + COOLDOWN_MS - Date.now()) / 1000)
     if (wait > 0) {
       status.value = 'error'
-      serverError.value = `Подожди ${wait} с перед повторной отправкой.`
+      serverError.value = t.form.wait(wait)
       return
     }
 
@@ -36,7 +38,7 @@ export function useLeadForm() {
       const r = await fetch('/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(form) })
       const data = await r.json().catch(() => ({}))
       if (r.ok && data.ok) status.value = 'sent'
-      else { status.value = 'error'; serverError.value = r.status === 429 ? data.error : '' }
+      else { status.value = 'error'; serverError.value = r.status === 429 ? t.form.tooMany : '' }
     } catch {
       status.value = 'error'
     }

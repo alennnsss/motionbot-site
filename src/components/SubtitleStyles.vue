@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { subStyles } from '../data/subtitleStyles'
+import { useI18n } from '../i18n'
+
+const { t } = useI18n()
 
 const current = ref(subStyles[0].id)
 const s = computed(() => subStyles.find(x => x.id === current.value)!)
@@ -15,7 +18,7 @@ const s = computed(() => subStyles.find(x => x.id === current.value)!)
       :style="{ '--c': s.color, '--hl': s.hl, '--size': `${s.size}cqw`, fontFamily: `'${s.font}', sans-serif` }"
     >
       <Transition name="swap" mode="out-in">
-        <p :key="s.id" class="sub" :class="[`look-${s.look}`, `layout-${s.layout}`]" aria-live="polite">
+        <p :key="s.id" class="sub" :class="[`look-${s.look}`, `layout-${s.layout}`]" aria-live="polite" lang="ru">
           <span v-if="s.layout === 'duo'" class="line"><span class="small">Привет, я</span><span class="big hl">Магжан</span></span>
           <span v-else-if="s.layout === 'word'" class="line"><span class="hl">Магжан</span></span>
           <span v-else-if="s.layout === 'boxword'" class="line">Привет, я <span class="hl plate">Магжан</span></span>
@@ -24,11 +27,11 @@ const s = computed(() => subStyles.find(x => x.id === current.value)!)
       </Transition>
     </div>
 
-    <div class="chips" role="group" aria-label="Стиль субтитров">
+    <div class="chips" role="group" :aria-label="t.features.stylesLabel">
       <button
         v-for="x in subStyles" :key="x.id" type="button" class="chip"
         :aria-pressed="x.id === current" @click="current = x.id"
-      >{{ x.name }}</button>
+      >{{ t.features.styleNames[x.id] }}</button>
     </div>
   </div>
 </template>
@@ -95,7 +98,7 @@ const s = computed(() => subStyles.find(x => x.id === current.value)!)
   background: var(--band); color: var(--text); font-size: var(--step--1); font-weight: 500;
   transition: background-color .15s, color .15s;
 }
-.chip:hover { background: #E8E8ED; }
+.chip:hover { background: var(--pressed); }
 .chip[aria-pressed='true'] { background: var(--text); color: var(--bg); }
 
 @media (prefers-reduced-motion: reduce) {

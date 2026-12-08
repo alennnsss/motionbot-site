@@ -1,14 +1,17 @@
 <script setup lang="ts">
 import { BOT_URL, INSTAGRAM } from '../config'
+import { useI18n } from '../i18n'
+
+const { t, privacyUrl } = useI18n()
 const year = new Date().getFullYear()
 </script>
 
 <template>
   <section class="cta">
     <div class="wrap">
-      <h2>Первое видео — бесплатно</h2>
-      <p>Отправь ролик боту и посмотри результат через пару минут.</p>
-      <a :href="BOT_URL" class="btn btn-primary" target="_blank" rel="noopener">Открыть бота</a>
+      <h2>{{ t.footer.title }}</h2>
+      <p>{{ t.footer.lead }}</p>
+      <a :href="BOT_URL" class="btn btn-primary" target="_blank" rel="noopener">{{ t.openBot }}</a>
     </div>
   </section>
   <footer class="footer">
@@ -16,7 +19,7 @@ const year = new Date().getFullYear()
       <span class="logo">MotionBot</span>
       <a :href="BOT_URL" target="_blank" rel="noopener">Telegram @motiononline_bot</a>
       <a :href="INSTAGRAM" target="_blank" rel="noopener">Instagram @motionbot.online</a>
-      <a href="/privacy">Политика конфиденциальности</a>
+      <a :href="privacyUrl">{{ t.footer.privacy }}</a>
       <span>© {{ year }}</span>
     </div>
   </footer>

@@ -274,7 +274,7 @@ A Band Grey stage with 28px top corners holds an ink phone whose white screen sh
 
 ### Don't:
 - **Don't** add borders or shadows to cards; separate by tone.
-- **Don't** use a second accent colour, gradients, or a dark ground.
+- **Don't** use a second accent colour or gradients, or hard-code greys: every surface takes a token from `src/styles/tokens.css`, which holds both the light and the dark (`:root.dark`) value. In the dark theme raised cards are lighter than the band, the accent stays the same.
 - **Don't** load web fonts or set headings heavier than 600.
 - **Don't** add scroll reveals, parallax, magnetic buttons, or scroll hijacking.
 - **Don't** put icons in tinted tiles or place uppercase eyebrows above headings.

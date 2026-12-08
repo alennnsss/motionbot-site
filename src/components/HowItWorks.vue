@@ -1,17 +1,15 @@
 <script setup lang="ts">
-const steps = [
-  { title: 'Отправь видео', text: 'До 5 минут, прямо с телефона.' },
-  { title: 'Выбери кнопками', text: 'Паузы, субтитры, формат, музыка.' },
-  { title: 'Получи ролик', text: 'Правки обычными словами: «субтитры больше», «убери музыку».' },
-]
+import { useI18n } from '../i18n'
+
+const { t } = useI18n()
 </script>
 
 <template>
   <section id="how" class="section">
     <div class="wrap">
-      <div class="section-head"><h2>Три сообщения — и ролик готов</h2></div>
+      <div class="section-head"><h2>{{ t.how.title }}</h2></div>
       <ol class="steps">
-        <li v-for="(s, i) in steps" :key="s.title">
+        <li v-for="(s, i) in t.how.steps" :key="s.title">
           <span class="num" aria-hidden="true">{{ i + 1 }}</span>
           <h3>{{ s.title }}</h3>
           <p>{{ s.text }}</p>

@@ -1,30 +1,33 @@
 <script setup lang="ts">
 import { TabsContent, TabsIndicator, TabsList, TabsRoot, TabsTrigger } from 'reka-ui'
 import { featureGroups } from '../data/features'
+import { useI18n } from '../i18n'
 import SubtitleStyles from './SubtitleStyles.vue'
+
+const { t } = useI18n()
 </script>
 
 <template>
   <section id="features" class="section band">
     <div class="wrap">
       <div class="section-head">
-        <h2>Что бот делает с видео</h2>
-        <p>То, что обычно делают в монтажке руками, — за один заход.</p>
+        <h2>{{ t.features.title }}</h2>
+        <p>{{ t.features.lead }}</p>
       </div>
 
       <div class="layout">
         <TabsRoot :default-value="featureGroups[0].id" class="tabs">
-          <TabsList class="list" aria-label="Возможности по темам">
+          <TabsList class="list" :aria-label="t.features.tabsLabel">
             <TabsIndicator class="indicator" />
             <TabsTrigger v-for="g in featureGroups" :key="g.id" :value="g.id" class="trigger">
-              {{ g.label }}
+              {{ t.features.groups[g.id] }}
             </TabsTrigger>
           </TabsList>
           <TabsContent v-for="g in featureGroups" :key="g.id" :value="g.id" class="panel">
             <ul class="items">
-              <li v-for="(f, i) in g.items" :key="f.title" :style="{ '--i': i }">
+              <li v-for="(f, i) in g.items" :key="f.id" :style="{ '--i': i }">
                 <component :is="f.icon" :size="22" :stroke-width="1.75" class="icon" aria-hidden="true" />
-                <div><h3>{{ f.title }}</h3><p>{{ f.text }}</p></div>
+                <div><h3>{{ t.features.items[f.id].title }}</h3><p>{{ t.features.items[f.id].text }}</p></div>
               </li>
             </ul>
           </TabsContent>
@@ -32,12 +35,12 @@ import SubtitleStyles from './SubtitleStyles.vue'
 
         <div class="showcase">
           <figure>
-            <video src="/previews/animations.mp4" poster="/previews/animations.webp" autoplay muted loop playsinline preload="metadata" width="720" height="1000" aria-label="Пример анимаций субтитров: 10 вариантов на фразе «Привет, я Магжан»" />
-            <figcaption>10 анимаций субтитров</figcaption>
+            <video src="/previews/animations.mp4" poster="/previews/animations.webp" autoplay muted loop playsinline preload="metadata" width="720" height="1000" :aria-label="t.features.animationsLabel" />
+            <figcaption>{{ t.features.animations }}</figcaption>
           </figure>
           <figure>
             <SubtitleStyles />
-            <figcaption>15 стилей — нажмите, чтобы примерить</figcaption>
+            <figcaption>{{ t.features.styles }}</figcaption>
           </figure>
         </div>
       </div>
@@ -49,9 +52,9 @@ import SubtitleStyles from './SubtitleStyles.vue'
 .layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; align-items: start; }
 
 /* сегментированный переключатель, как в системных настройках */
-.list { position: relative; display: flex; padding: 3px; border-radius: 999px; background: #E3E3E8; width: fit-content; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.list { position: relative; display: flex; padding: 3px; border-radius: 999px; background: var(--track); width: fit-content; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
 .indicator {
-  position: absolute; left: 0; top: 3px; bottom: 3px; border-radius: 999px; background: var(--bg);
+  position: absolute; left: 0; top: 3px; bottom: 3px; border-radius: 999px; background: var(--thumb);
   box-shadow: 0 1px 3px rgb(0 0 0 / 0.12), 0 1px 1px rgb(0 0 0 / 0.04);
   width: var(--reka-tabs-indicator-size); transform: translateX(var(--reka-tabs-indicator-position));
   transition: width .3s var(--ease-out), transform .3s var(--ease-out);
@@ -69,7 +72,7 @@ import SubtitleStyles from './SubtitleStyles.vue'
 h3 { font-size: var(--step-0); margin-bottom: 0.15rem; }
 .items p { color: var(--muted); }
 
-.showcase { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; align-items: start; padding: 0.75rem; background: var(--bg); border-radius: 28px; }
+.showcase { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; align-items: start; padding: 0.75rem; background: var(--raised); border-radius: 28px; }
 figure { margin: 0; }
 .showcase video { width: 100%; height: auto; border-radius: 18px; background: #000; }
 figcaption { margin: 0.6rem 0.25rem 0.25rem; font-size: var(--step--1); color: var(--muted); }

@@ -1,17 +1,15 @@
 <script setup lang="ts">
-const points = [
-  { title: 'Понимает казахский', text: 'Распознаёт казахскую речь и пишет ә, ғ, қ, ң, ө, ұ, ү, һ, і.' },
-  { title: 'Помнит твои слова', text: 'Исправил «Маша» на «Магжан» один раз — дальше бот пишет правильно сам.' },
-  { title: 'Без карты и подписки', text: 'Оплата Telegram Stars прямо в чате. Карту на сторонних сайтах вводить не нужно.' },
-]
+import { useI18n } from '../i18n'
+
+const { t } = useI18n()
 </script>
 
 <template>
   <section id="why" class="section">
     <div class="wrap">
-      <div class="section-head"><h2>Почему MotionBot</h2></div>
+      <div class="section-head"><h2>{{ t.why.title }}</h2></div>
       <ul class="points">
-        <li v-for="p in points" :key="p.title">
+        <li v-for="p in t.why.points" :key="p.title">
           <h3>{{ p.title }}</h3>
           <p>{{ p.text }}</p>
         </li>

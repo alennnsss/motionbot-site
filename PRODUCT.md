@@ -17,7 +17,7 @@ Editing happens inside the Telegram chat: buttons, plus edits written in plain w
 
 ## Capabilities and Constraints
 - Cuts pauses and filler words. Animated subtitles (10 animations, 15 style presets, 14 fonts, 16 colours; counted from the bot's subs.PRESETS and styles.FONTS). Images matched to spoken words, auto-zoom, music, intro and ending cards. Russian and Kazakh.
-- Videos up to 5 minutes. Plans live in `src/data/plans.ts` (synced with the bot's plans.py), FAQ in `src/data/faq.ts`.
+- Videos up to 5 minutes. Plans live in `src/data/plans.ts` (synced with the bot's plans.py), all copy in `src/i18n/{ru,kk,en}.ts` (pages `/`, `/kk`, `/en`); the privacy policy is static HTML in `public/`, one file per language.
 - Stack: Vue 3 + Vite + vite-ssg, Vercel, form sent through `api/lead.ts`.
 
 ## Brand Commitments

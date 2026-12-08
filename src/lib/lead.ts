@@ -18,41 +18,43 @@ export interface LeadInput {
 }
 
 export type LeadField = 'name' | 'contact' | 'topic' | 'link' | 'comment' | 'consent'
-export type LeadErrors = Partial<Record<LeadField, string>>
+/** Код ошибки; текст на языке сайта — form.errors в src/i18n. */
+export type LeadError = 'nameRequired' | 'nameLength' | 'contactRequired' | 'contactFormat' | 'topic' | 'link' | 'comment' | 'consent'
+export type LeadErrors = Partial<Record<LeadField, LeadError>>
 
 const USERNAME = /^@[A-Za-z0-9_]{5,32}$/
 const PHONE = /^\+7\d{10}$/
 
-export function validateField(field: LeadField, v: LeadInput): string | undefined {
+export function validateField(field: LeadField, v: LeadInput): LeadError | undefined {
   switch (field) {
     case 'name': {
       const n = v.name.trim().length
-      if (!n) return 'Напиши, как к тебе обращаться'
-      if (n < 2 || n > 50) return 'Имя: от 2 до 50 символов'
+      if (!n) return 'nameRequired'
+      if (n < 2 || n > 50) return 'nameLength'
       return
     }
     case 'contact': {
       const c = v.contact.trim().replace(/[\s()-]/g, '')
-      if (!c) return 'Укажи Telegram или телефон, чтобы мы могли ответить'
-      if (!USERNAME.test(c) && !PHONE.test(c)) return 'Формат: @username (5–32 символа) или +7XXXXXXXXXX'
+      if (!c) return 'contactRequired'
+      if (!USERNAME.test(c) && !PHONE.test(c)) return 'contactFormat'
       return
     }
     case 'topic':
-      return (LEAD_TOPICS as readonly string[]).includes(v.topic) ? undefined : 'Выбери, что нужно'
+      return (LEAD_TOPICS as readonly string[]).includes(v.topic) ? undefined : 'topic'
     case 'link': {
       const l = v.link.trim()
       if (!l) return
       try {
         const u = new URL(l)
-        return u.protocol === 'http:' || u.protocol === 'https:' ? undefined : 'Ссылка должна начинаться с http:// или https://'
+        return u.protocol === 'http:' || u.protocol === 'https:' ? undefined : 'link'
       } catch {
-        return 'Ссылка должна начинаться с http:// или https://'
+        return 'link'
       }
     }
     case 'comment':
-      return v.comment.length > 1000 ? 'Комментарий: до 1000 символов' : undefined
+      return v.comment.length > 1000 ? 'comment' : undefined
     case 'consent':
-      return v.consent === true ? undefined : 'Нужно согласие на обработку данных'
+      return v.consent === true ? undefined : 'consent'
   }
 }
 

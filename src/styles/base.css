@@ -41,8 +41,8 @@ p { margin: 0; }
 .btn-primary { background: var(--accent); color: var(--on-accent); }
 .btn-primary:hover { background: var(--accent-hover); }
 .btn-ghost { background: var(--band); color: var(--text); }
-.btn-ghost:hover { background: #E8E8ED; }
-.band .btn-ghost { background: var(--bg); }
+.btn-ghost:hover { background: var(--pressed); }
+.band .btn-ghost { background: var(--raised); }
 .btn-sm { min-height: 34px; padding: 0 0.95rem; font-size: var(--step--1); }
 .btn:disabled { opacity: 0.5; cursor: default; }
 .link-more { font-size: var(--step-0); text-decoration: none; }

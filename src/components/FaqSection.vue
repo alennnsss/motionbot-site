@@ -1,15 +1,17 @@
 <script setup lang="ts">
 import { AccordionContent, AccordionHeader, AccordionItem, AccordionRoot, AccordionTrigger } from 'reka-ui'
 import { Plus } from 'lucide-vue-next'
-import { faq } from '../data/faq'
+import { useI18n } from '../i18n'
+
+const { t } = useI18n()
 </script>
 
 <template>
   <section id="faq" class="section band">
     <div class="wrap">
-      <div class="section-head"><h2>Вопросы</h2></div>
+      <div class="section-head"><h2>{{ t.faq.title }}</h2></div>
       <AccordionRoot type="single" collapsible class="list">
-        <AccordionItem v-for="(item, i) in faq" :key="item.q" :value="String(i)" class="item">
+        <AccordionItem v-for="(item, i) in t.faq.items" :key="item.q" :value="String(i)" class="item">
           <AccordionHeader as="h3" class="q">
             <AccordionTrigger class="trigger"><span>{{ item.q }}</span><Plus :size="22" class="icon" aria-hidden="true" /></AccordionTrigger>
           </AccordionHeader>

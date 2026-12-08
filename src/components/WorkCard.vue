@@ -3,8 +3,12 @@ import { onMounted, ref, watch } from 'vue'
 import { useInView } from '../composables/useInView'
 import { Play } from 'lucide-vue-next'
 import { workPoster, workSrc, type Work } from '../data/works'
+import { useI18n } from '../i18n'
+
+const { t } = useI18n()
 
 const props = defineProps<{ work: Work }>()
+const text = t.works.items[props.work.id]
 defineEmits<{ open: [work: Work] }>()
 
 const root = ref<HTMLElement>()
@@ -30,13 +34,13 @@ watch([hovered, centered, src], () => {
 
 <template>
   <li ref="root" class="card">
-    <button type="button" class="media" :aria-label="`Смотреть: ${work.title}`" @click="$emit('open', work)"
+    <button type="button" class="media" :aria-label="`${t.works.watch}: ${text.title}`" @click="$emit('open', work)"
       @mouseenter="hovered = true" @mouseleave="hovered = false">
       <video ref="video" :src="src" :poster="workPoster(work)" muted loop playsinline preload="none" aria-hidden="true" />
       <span class="play" aria-hidden="true"><Play :size="18" fill="currentColor" /></span>
     </button>
-    <h3>{{ work.title }}</h3>
-    <p class="meta">{{ work.tag }} · {{ work.duration }} с</p>
+    <h3>{{ text.title }}</h3>
+    <p class="meta">{{ text.tag }} · {{ work.duration }} {{ t.sec }}</p>
   </li>
 </template>
 
@@ -46,7 +50,7 @@ watch([hovered, centered, src], () => {
 .play {
   position: absolute; right: 0.75rem; bottom: 0.75rem; display: grid; place-items: center;
   width: 44px; height: 44px; border-radius: 50%;
-  background: rgb(255 255 255 / 0.9); color: var(--text);
+  background: rgb(255 255 255 / 0.9); color: #1D1D1F;
   box-shadow: 0 4px 12px rgb(0 0 0 / 0.2);
 }
 .play svg { margin-left: 2px; }
