@@ -9,7 +9,7 @@ export interface Plan {
 
 export const plans: Plan[] = [
   { id: 'free', stars: 0 },
-  { id: 'one', stars: 25 },
-  { id: 'week', stars: 150 },
-  { id: 'month', stars: 450, best: true },
+  { id: 'one', stars: 90 },
+  { id: 'week', stars: 300 },
+  { id: 'month', stars: 900, best: true },
 ]
