@@ -253,6 +253,9 @@ The signature control, borrowed from system settings: a Segment Track pill with 
 ### Navigation
 Sticky 52px translucent header: wordmark at 600 left, text links at 0.8125rem and 80% opacity (full on hover) from 900px up, small primary pill right. Below 900px a 44px burger opens a stacked list at lead size with hairline separators.
 
+### Language Menu and Theme Switch
+A three-line icon with the short language name opens a list on the raised surface (14px radius, 44px rows, a check on the current language), scaling from its trigger in 0.2s. The theme button reveals the new theme as a circle growing from the button over 0.6s while its icon turns. With reduced motion both change at once.
+
 ### FAQ Accordion
 Hairline-separated rows in a 46rem column. Questions at lead size, weight 500, turning Link Blue on hover; a plus icon rotates 45 degrees when open. Answers in muted body, height animating open over 0.35s.
 
