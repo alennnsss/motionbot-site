@@ -14,8 +14,8 @@ const year = new Date().getFullYear()
   <footer class="footer">
     <div class="wrap row">
       <span class="logo">MotionBot</span>
-      <a :href="BOT_URL" target="_blank" rel="noopener">Бот в Telegram</a>
-      <a :href="INSTAGRAM" target="_blank" rel="noopener">Instagram @raw_motionframe</a>
+      <a :href="BOT_URL" target="_blank" rel="noopener">Telegram @motiononline_bot</a>
+      <a :href="INSTAGRAM" target="_blank" rel="noopener">Instagram @motionbot.online</a>
       <a href="/privacy">Политика конфиденциальности</a>
       <span>© {{ year }}</span>
     </div>
